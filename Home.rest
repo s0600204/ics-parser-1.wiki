@@ -1,0 +1,6 @@
+Recurrence Implementation
+========================
+
+Hello, and welcome!
+
+This wiki contains notes and observations made during the implementation of recurrence rules handling.
