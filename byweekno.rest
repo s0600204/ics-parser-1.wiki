@@ -50,4 +50,12 @@ rrule.js
   - This technically means ``BYDAY`` is limiting rather than expanding (which is contrary to the specification),
   - However the limit is on ``BYWEEKNO``'s earlier expansion, not on what would be returned with no stanzas beyond ``FREQ``.
 
+Calendar app on iPad
+''''''''''''''''''''
+
+* Seems unable to handle the reccurence rule ``RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO`` or ``RRULE:FREQ=YEARLY;BYWEEKNO=20`` at all.
+
+  - The initial event as defined by ``DTSTART`` appears, and the app claims that the event "repeats every year on the (null) Monday of May" [sic] and "repeats yearly" respectively, however no further events are populated.
+
+
 .. _ISO.8601.2004: https://tools.ietf.org/html/rfc5545#ref-ISO.8601.2004
