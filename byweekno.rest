@@ -1,0 +1,53 @@
+BYWEEKNO
+========
+
+    The ``BYWEEKNO`` rule part specifies a COMMA-separated list of ordinals specifying weeks of the year.  Valid values are 1 to 53 or -53 to -1.  This corresponds to weeks according to week numbering as defined in [ISO.8601.2004_].  A week is defined as a seven day period, starting on the day of the week defined to be the week start (see ``WKST``).  Week number one of the calendar year is the first week that contains at least four (4) days in that calendar year.  This rule part MUST NOT be used when the ``FREQ`` rule part is set to anything other than ``YEARLY``.  For example, 3 represents the third week of the year.
+    
+    **Note**: Assuming a Monday week start, week 53 can only occur when Thursday is January 1 or if it is a leap year and Wednesday is January 1.
+
+Summary
+-------
+
+* This rule may only be used with ``YEARLY`` frequency
+* Although not explicitly stated in the specification, this stanza could be considered logically mutually exclusive with the ``BYMONTH``, ``BYMONTHDAY``, and ``BYYEARDAY`` stanzas.
+* This rule may be used with ``BYDAY`` (which if combined "expands" the number of returned events).
+* Alone, this rule "expands" on the provided Date-Time.
+
+
+Implementation Problem
+----------------------
+
+The specification states that ``BYWEEKNO`` "expands", does not state how it should do so.
+
+The only example given of this stanza is ``RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO``, which has ``BYDAY`` affecting the end result.
+
+So: what is the expected output of ``RRULE:FREQ=YEARLY;BYWEEKNO=20``?
+
+Let's look at how other implementations handle it:
+
+Thunderbird (/w. Lightning expansion)
+'''''''''''''''''''''''''''''''''''''
+
+* Does not parse ``RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO`` correctly (places the recurrences in week 21/22 of each year).
+* Throws an "Out Of Memory Error" when provided with ``RRULE:FREQ=YEARLY;BYWEEKNO=20``.
+
+"Worth Freeman"
+'''''''''''''''
+
+* Link: https://worthfreeman.com/projects/online-icalendar-recurrence-event-parser/
+* When provided with ``RRULE:FREQ=YEARLY;BYWEEKNO=20``, it only returns events in the years where the date given in ``DTSTART`` falls in the 20th week of the year.
+
+  - In other words: it "limits" not "expands", thereby contradicting specification
+
+rrule.js
+''''''''
+
+* Link: https://github.com/jakubroztocil/rrule
+* This is based on the 3rd-party python module ``python-datetime`` (http://labix.org/python-dateutil/), which gives the same results as below.
+* When provided with ``RRULE:FREQ=YEARLY;BYWEEKNO=20`` it expands to return every day of the 20th week of the year.
+* However, when provided with ``RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO``, it returns the correct results as expected by the example given in the specification.
+
+  - This technically means ``BYDAY`` is limiting rather than expanding (which is contrary to the specification),
+  - However the limit is on ``BYWEEKNO``'s earlier expansion, not on what would be returned with no stanzas beyond ``FREQ``.
+
+.. _ISO.8601.2004: https://tools.ietf.org/html/rfc5545#ref-ISO.8601.2004
