@@ -25,11 +25,30 @@ So: what is the expected output of ``RRULE:FREQ=YEARLY;BYWEEKNO=20``?
 
 Let's look at how other implementations handle it:
 
-Thunderbird (/w. Lightning expansion)
-'''''''''''''''''''''''''''''''''''''
+Thunderbird 
+'''''''''''
+* Combined with the *Lightning* extension.
+
+libical
+"""""""
+* The extension currently uses something called ``libical``.
+
+  - The most current version is ``v3.0.6`` (https://github.com/libical/libical).
+  - According to https://wiki.mozilla.org/Calendar:Updating_libical, the version used is an altered ``v0.40``.
+  - https://bugzilla.mozilla.org/show_bug.cgi?id=1160990 claims an altered ``v0.46``.
 
 * Does not parse ``RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO`` correctly (places the recurrences in week 21/22 of each year).
 * Throws an "Out Of Memory Error" when provided with ``RRULE:FREQ=YEARLY;BYWEEKNO=20``.
+
+ICAL.js
+"""""""
+* Link: https://github.com/mozilla-comm/ical.js/
+* Intended as an eventual drop-in replacement to ``libical``.
+
+  - Disabled by default, but can be enabled by going to ``about:config`` (Edit > Preferences > Advanced > Config Editor) and setting ``calendar.icaljs`` to ``true`` and restarting the program.
+
+* When passed ``RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO``, ``BYWEEKNO`` appears to be functionally ignored.
+* When passed ``RRULE:FREQ=YEARLY;BYWEEKNO=20``, the code seems to get caught in an infinite loop (and Thunderbird stops responding and needs to be force-closed).
 
 "Worth Freeman"
 '''''''''''''''
