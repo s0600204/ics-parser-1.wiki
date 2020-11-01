@@ -17,11 +17,13 @@ Summary
 Implementation Problem
 ----------------------
 
-The specification states that ``BYWEEKNO`` "expands", does not state how it should do so.
+The specification states that ``BYWEEKNO`` "expands", but does not state how it should do so.
 
 The only example given of this stanza is ``RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO``, which has ``BYDAY`` affecting the end result.
 
 So: what is the expected output of ``RRULE:FREQ=YEARLY;BYWEEKNO=20``?
+
+There does not seem to be any relevant errata.
 
 Let's look at how other implementations handle it:
 
