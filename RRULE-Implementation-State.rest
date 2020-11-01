@@ -1,31 +1,39 @@
-The following is a simplified overview of the implementation state of Recurrence Rule stanzas (``RRULE``\s) within the parser.
+The following is a simplified overview of the implementation state of ``BY*`` Recurrence Rule stanzas under certain ``FREQ``\s within the parser.
 
-+----------+-------+-------+-------+-------+
-|          |DAILY  |WEEKLY |MONTHLY|YEARLY |
-+----------+-------+-------+-------+-------+
-|BYMONTH   |       |       |       |   Y   |
-+----------+-------+-------+-------+-------+
-|BYWEEKNO_ |   —   |   —   |   —   |  ^2   |
-+----------+-------+-------+-------+-------+
-|BYYEARDAY |   —   |   —   |   —   |  ^2   |
-+----------+-------+-------+-------+-------+
-|BYMONTHDAY|  ^1   |   —   | P, ^1 |  ^1   |
-+----------+-------+-------+-------+-------+
-|BYDAY     |       |   Y   |   Y   | P, ^2 |
-+----------+-------+-------+-------+-------+
-|BYSETPOS  |       |       |   Y   |  ^2   |
-+----------+-------+-------+-------+-------+
++--------------+--------+--------+--------+--------+--------+--------+--------+
+|              |SECONDLY|MINUTELY|HOURLY  |DAILY   |WEEKLY  |MONTHLY |YEARLY  |
++--------------+--------+--------+--------+--------+--------+--------+--------+
+|BYMONTH       |        |        |        |        |        |        | A, C   |
++--------------+--------+--------+--------+--------+--------+--------+--------+
+|BYWEEKNO_     | —      | —      | —      | —      | —      | —      | [2]_   |
++--------------+--------+--------+--------+--------+--------+--------+--------+
+|BYYEARDAY     |        |        |        | —      | —      | —      | [2]_   |
++--------------+--------+--------+--------+--------+--------+--------+--------+
+|BYMONTHDAY    |        |        |        | [3]_   | —      | A [3]_ | [3]_   |
++--------------+--------+--------+--------+--------+--------+--------+--------+
+|BYDAY         |        |        |        |        | A      | A [3]_ | C [2]_ |
++--------------+--------+--------+--------+--------+--------+--------+--------+
+|BYHOUR        |        |        |        |        |        |        |        |
++--------------+--------+--------+--------+--------+--------+--------+--------+
+|BYMINUTE      |        |        |        |        |        |        |        |
++--------------+--------+--------+--------+--------+--------+--------+--------+
+|BYSECOND      |        |        |        |        |        |        |        |
++--------------+--------+--------+--------+--------+--------+--------+--------+
+|BYSETPOS [1]_ |        |        |        |        |        | C      | [2]_   |
++--------------+--------+--------+--------+--------+--------+--------+--------+
 
 Key:
 
 * ``—`` : Combination not permissible under the RFC5545 specification.
-* ``Y`` : Combination fully implemented.
-* ``P`` : Combination partially implemented.
-* (cell empty) : Combination not implemented currently.
-* ``^1`` : WIP in branch ``rrule-bymonthday``.
-* ``^2`` : WIP in branch ``yearly`` (`#271`_).
+* ``A`` : Stanza works when used **A**\lone, without any other ``BY*`` stanzas.
+* ``C`` : Stanza works when used in **C**\ombination with all other *currently* implemented ``BY*`` stanzas.
+* (cell empty) : Stanza not implemented.
 
-Any stanzas not listed should be considered unimplemented.
+----
+
+.. [1] : ``BYSETPOS`` requires another ``BY*`` stanza to exist, it can never function alone.
+.. [2] : WIP in branch ``yearly`` (`#271`_).
+.. [3] : WIP in branch ``rrule-bymonthday``.
 
 .. _BYWEEKNO: byweekno
 .. _#271: https://github.com/u01jmg3/ics-parser/pull/271
