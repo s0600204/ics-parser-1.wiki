@@ -1,0 +1,28 @@
+The following is a simplified overview of the implementation state of Recurrence Rule stanzas (``RRULE``\s) within the parser.
+
++----------+-------+-------+-------+-------+
+|          |DAILY  |WEEKLY |MONTHLY|YEARLY |
++----------+-------+-------+-------+-------+
+|BYMONTH   |       |       |       |   Y   |
++----------+-------+-------+-------+-------+
+|BYWEEKNO_ |   —   |   —   |   —   |  ^2   |
++----------+-------+-------+-------+-------+
+|BYYEARDAY |   —   |   —   |   —   |  ^2   |
++----------+-------+-------+-------+-------+
+|BYMONTHDAY|  ^1   |   —   | P, ^1 |  ^1   |
++----------+-------+-------+-------+-------+
+|BYDAY     |       |   Y   |   Y   | P, ^2 |
++----------+-------+-------+-------+-------+
+|BYSETPOS  |       |       |   Y   |  ^2   |
++----------+-------+-------+-------+-------+
+
+Key:
+
+* ``—`` : Combination not permissible under the RFC5545 specification.
+* ``Y`` : Combination fully implemented.
+* ``P`` : Combination partially implemented.
+* (cell empty) : Combination not implemented currently.
+* ``^1`` : WIP in branch ``rrule-bymonthday``.
+* ``^2`` : WIP in branch ``yearly``.
+
+.. _BYWEEKNO: byweekno
