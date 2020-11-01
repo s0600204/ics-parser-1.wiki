@@ -23,6 +23,9 @@ Key:
 * ``P`` : Combination partially implemented.
 * (cell empty) : Combination not implemented currently.
 * ``^1`` : WIP in branch ``rrule-bymonthday``.
-* ``^2`` : WIP in branch ``yearly``.
+* ``^2`` : WIP in branch ``yearly`` (`#271`_).
+
+Any stanzas not listed should be considered unimplemented.
 
 .. _BYWEEKNO: byweekno
+.. _#271: https://github.com/u01jmg3/ics-parser/pull/271
